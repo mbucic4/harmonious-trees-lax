@@ -156,7 +156,7 @@ theorem set_fourier_dist_le_symmDiff (A B : Finset (ZMod n)) (k : ZMod n) :
   rw [h]
   refine (norm_sum_le _ _).trans ?_
   have hTerm (x : ZMod n) : ‖char x*((indicator A x : ℂ)-(indicator B x : ℂ))‖ = indicator (A ∆ B) x := by
-    rw [norm_mul,show ‖char x‖=1 by simp [char,ZMod.stdAddChar_apply],one_mul]
+    rw [norm_mul,show ‖char x‖=1 by simp only [char,ZMod.stdAddChar_apply,Circle.norm_coe],one_mul]
     by_cases ha : x ∈ A <;> by_cases hb : x ∈ B <;> norm_num [indicator,mem_symmDiff,ha,hb]
   simp_rw [hTerm,indicator,← sum_filter]
   simp
@@ -246,8 +246,13 @@ theorem exists_fourier_quota_blocks (base : Finset (ZMod n)) (hBase : base.Nonem
     refine (law.probability_exists_le_sum event).trans_lt ((sum_le_sum (fun u _ => hBound u)).trans_lt ?_)
     simpa only [sum_const,nsmul_eq_mul,card_univ,Bad,Fintype.card_prod,Fintype.card_option,ZMod.card,
       Nat.cast_mul,Nat.cast_add,Nat.cast_one,add_comm (n : ℝ) 1,tail,mul_assoc] using hFailure
+  have hEmpty : law.probability (fun _ => False) = 0 := by
+    unfold FiniteLaw.probability
+    apply Finset.sum_eq_zero
+    intro x _
+    exact if_neg (fun h => h)
   obtain ⟨draw,hDraw,_⟩ := law.exists_outside_two_events (fun draw => ∃ u, event u draw) (fun _ => False)
-    (by simpa only [FiniteLaw.probability,ite_false,sum_const_zero,add_zero] using hNo)
+    (by rw [hEmpty,add_zero]; exact hNo)
   have hSize (j : J) : |((block j draw).card : ℝ)-quota j| < d :=
     not_le.mp (fun h => hDraw ⟨(j,none),h⟩)
   have hFreq (j : J) (k : ZMod n) :
