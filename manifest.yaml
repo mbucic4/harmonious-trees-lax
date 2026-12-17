@@ -1,0 +1,41 @@
+specVersion: "1"
+id: lax-902677
+leanVersion: "v4.33.0"
+mathlibVersion: "db584cd6d46c92f209a44c0f1c829460d327499d"
+title: "Harmonious labellings of sufficiently large trees"
+authors:
+  - name: Matija Bucic
+    github: mbucic4
+bibEntries:
+  - |
+    @unpublished{largeTrees,
+      title = {{Graham}--{Sloane} conjecture for large trees},
+      note = {Theorem 1.2. The manuscript was simplified during formal verification.}
+    }
+  - |
+    @article{GrahamSloane1980,
+      author = {Graham, R. L. and Sloane, N. J. A.},
+      title = {On additive bases and harmonious graphs},
+      journal = {SIAM Journal on Algebraic Discrete Methods},
+      volume = {1},
+      year = {1980},
+      pages = {382--404},
+      doi = {10.1137/0601045}
+    }
+  - |
+    @article{MontgomeryPokrovskiySudakov2020,
+      author = {Montgomery, Richard and Pokrovskiy, Alexey and Sudakov, Benny},
+      title = {Embedding rainbow trees with applications to graph labelling and decomposition},
+      journal = {Journal of the European Mathematical Society},
+      volume = {22},
+      year = {2020},
+      pages = {3101--3132}
+    }
+  - |
+    @misc{MuyesserPokrovskiy2025,
+      author = {Müyesser, Alp and Pokrovskiy, Alexey},
+      title = {On the {Graham}--{Sloane} harmonious labelling conjecture},
+      year = {2025},
+      eprint = {2509.05280},
+      archivePrefix = {arXiv}
+    }
