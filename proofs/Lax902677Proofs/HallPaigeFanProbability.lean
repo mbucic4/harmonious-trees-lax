@@ -312,7 +312,7 @@ theorem logarithmic_count_error_vanishes :
   have hN : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
     tendsto_atTop_mono (fun _ => by linarith) tendsto_natCast_atTop_atTop
   have hLog := Real.tendsto_log_atTop.comp hN
-  have hPow := hLog.atTop_pow₀ (show (2 : ℕ) ≠ 0 by decide)
+  have hPow := (tendsto_pow_atTop (show (2 : ℕ) ≠ 0 by decide)).comp hLog
   have hTail := Real.tendsto_exp_atBot.comp (hPow.atTop_mul_const_of_neg (show (-1/4 : ℝ) < 0 by norm_num))
   convert tendsto_const_nhds.mul hTail using 1
   · funext n

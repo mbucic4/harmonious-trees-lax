@@ -419,7 +419,8 @@ theorem retain_available_path_pairs (S colours : Finset A) (step : A)
     rw [(path_colour_pair_set_card (S \ R) step (hMono _ sdiff_subset)).1] at hh
     have hSymm : (pathColourPairSet S step ∆ colours).card =
         (pathColourPairSet S step \ colours).card+(colours \ pathColourPairSet S step).card := by
-      rw [symmDiff_def,card_union_of_disjoint]
+      rw [symmDiff_def]
+      apply Finset.card_union_of_disjoint
       exact disjoint_left.mpr (fun z h h' => (mem_sdiff.mp h).2 (mem_sdiff.mp h').1)
     rw [hSymm]
     omega

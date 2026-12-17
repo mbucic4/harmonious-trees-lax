@@ -481,7 +481,7 @@ theorem reduce_integer_flow (cut : ℤ) (usedRows usedCols : Set ℤ) (right : �
         hFlow.col _ ((hCol _).mp hc)
 
 /-- The finite net change to the number of ones, relative to the negative half-line. -/
-def integerCorrection (radius : ℤ) (right : ℤ → Bool) : ℤ :=
+noncomputable def integerCorrection (radius : ℤ) (right : ℤ → Bool) : ℤ :=
   ∑ x ∈ Finset.Icc (-radius) radius, (rightWeight right x - if x < 0 then 1 else 0)
 
 /-- Moving the cut changes the number of one-rows by exactly the corresponding unit slope. -/
@@ -845,7 +845,13 @@ noncomputable def lengthen (seed : HubPathSeed k extraRows extraCols) : HubPathS
   let l := a - u
   let next := changeRun (Set.Ico l (l + a)) false seed.direction
   have ha : a ∈ sites ((0 :: seed.second :: seed.tail) ++ extraRows) := by simp [a, sites]
-  obtain ⟨hU, hUC, hL, hLC, hFlow⟩ := seed.flow.lengthen_first_edge seed.second_pos (seed.flow.rows ha).2
+  -- Projections keep the new radius independent of case analysis on the proof.
+  have step := seed.flow.lengthen_first_edge seed.second_pos (seed.flow.rows ha).2
+  have hU := step.1
+  have hUC := step.2.1
+  have hL := step.2.2.1
+  have hLC := step.2.2.2.1
+  have hFlow := step.2.2.2.2
   have hRPerm : ((0 :: u :: l :: a :: seed.tail) ++ extraRows).Perm
       (l :: u :: ((0 :: a :: seed.tail) ++ extraRows)) := by
     simp only [List.cons_append]

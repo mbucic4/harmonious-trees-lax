@@ -18,7 +18,7 @@ theorem isTree_delete_direct_leaf (hTree : G.IsTree) (hLeaf : IsLeafAt G leaf g)
 theorem card_delete_vertex [Finite V] (leaf : V) :
     Nat.card {w : V // w ≠ leaf} = Nat.card V - 1 := by
   change ({leaf} : Set V)ᶜ.ncard = Nat.card V - 1
-  simp [Set.ncard_compl]
+  rw [Set.ncard_compl, Set.ncard_singleton]
 
 /-- With two other direct leaves at the hub, it still lies in the skeleton
 after deleting the selected leaf. -/
@@ -116,7 +116,7 @@ theorem card_off_hub_delete_direct_leaf [Finite V] (hLeaf : IsLeafAt G leaf g)
   have hCount :
       (leafNeighbours (G.induce {w | w ≠ leaf}) w).ncard + 1 = (leafNeighbours G g).ncard := by
     rw [← Set.ncard_image_of_injective _ Subtype.val_injective, image_leafNeighbours_delete_direct_leaf hLeaf hKeep,
-      hw, Set.ncard_sdiff_singleton_add_one hLeaf]
+      hw, Set.ncard_sdiff_singleton_add_one (s := leafNeighbours G g) (a := leaf) hLeaf]
   have hDeleted := card_delete_vertex (V := V) leaf
   change Nat.card ((leafNeighbours (G.induce {w | w ≠ leaf}) w)ᶜ : Set {w : V // w ≠ leaf}) + _ =
     Nat.card {w : V // w ≠ leaf} at hHub

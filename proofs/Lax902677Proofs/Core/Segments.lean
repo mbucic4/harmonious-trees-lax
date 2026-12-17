@@ -105,7 +105,7 @@ theorem sum_cast_negative_segment_le {s k r : ℕ} (hs : 0 < s) (hk : k * s ≤ 
   simpa only [neg_add, neg_neg, nsmul_negate] using hPos
 
 /-- Possible increments for a trade segment that has two points on a path segment. -/
-def badSegmentIncrements (r : ℕ) (step : ZMod n) : Finset (ZMod n) :=
+noncomputable def badSegmentIncrements (r : ℕ) (step : ZMod n) : Finset (ZMod n) :=
   (Icc 1 r).biUnion fun j => (Icc (-(r : ℤ)) r).biUnion fun k =>
     univ.filter (fun h => (j : ZMod n) * h = k • step)
 

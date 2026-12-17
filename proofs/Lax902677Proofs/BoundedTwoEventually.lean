@@ -801,7 +801,7 @@ theorem both_of_bounded_two_hubs {K : ℕ} (hTree : G.IsTree) (hgb : g ≠ b)
     (Nat.card_congr (skeletonDeleteDirectLeafEquiv hLeaf hKeep)).le.trans hK
   have hG' : (leafNeighbours H g').ncard + 1 = (leafNeighbours G g).ncard := by
     rw [← Set.ncard_image_of_injective _ Subtype.val_injective, image_leafNeighbours_delete_direct_leaf hLeaf hKeep]
-    exact Set.ncard_sdiff_singleton_add_one hLeaf
+    exact Set.ncard_sdiff_singleton_add_one (s := leafNeighbours G g) (a := leaf) hLeaf
   have hB' : (leafNeighbours H b').ncard = (leafNeighbours G b).ncard :=
     leaf_count_delete_at_other_hub hLeaf hKeep b' hgb.symm
   have hSize' : Nat.card W = Nat.card V - 1 := card_delete_vertex leaf
@@ -931,7 +931,7 @@ end Lax902677Proofs.TwoShift
 
 namespace Lax902677Proofs
 
-theorem hub_in_skeleton_of_one_direct_leaf [Finite V] {G : SimpleGraph V} {hub : V}
+theorem hub_in_skeleton_of_one_direct_leaf {V : Type*} [Finite V] {G : SimpleGraph V} {hub : V}
     (hConnected : G.Connected) (hSize : 3 ≤ Nat.card V)
     (hLeaves : 1 ≤ (directLeavesFinset G hub).card) :
     hub ∈ skeletonVertices G := by
@@ -950,7 +950,7 @@ theorem hub_in_skeleton_of_one_direct_leaf [Finite V] {G : SimpleGraph V} {hub :
     have hSnd := hLeaf.2 _ (p.adj_snd hpNonempty)
     have hHub : hub ∈ p.support :=
       hSnd ▸ List.mem_of_mem_tail (p.snd_mem_tail_support hpNonempty)
-    exact hp.isTrail.notMem_support_of_subsingleton_neighborSet hLeaf.1.ne.symm
+    exact hp.isTrail.not_mem_support_of_subsingleton_neighborSet hLeaf.1.ne.symm
       hExtra.2.symm hSub hHub
   have hCard := Set.ncard_le_ncard hPair
   rw [Set.ncard_univ, Set.ncard_pair hLeaf.1.ne] at hCard
@@ -999,7 +999,7 @@ theorem eventually_both_of_bounded_two_hubs {ι : Type*} {f : Filter ι}
       with i hiSize hiTree hiQuota hiCore
     have hGCount : 1 ≤ (leafNeighbours (G i) (g i)).ncard := hiQuota.trans (Nat.min_le_left _ _)
     have hg : g i ∈ skeletonVertices (G i) := hub_in_skeleton_of_one_direct_leaf hiTree.connected
-      (by simpa only [Nat.card_fin] using hiSize) (by rwa [directLeavesFinset_card])
+      (by simpa only [Nat.card_fin] using hiSize) (by rw [directLeavesFinset_card]; exact hGCount)
     have hPositive : 0 < (twoHubCore (G i) (g i) (b i)).ncard :=
       (Set.ncard_pos (s := twoHubCore (G i) (g i) (b i))).mpr ⟨g i, skeleton_subset_twoHubCore hg⟩
     change 0 < Nat.card (twoHubCore (G i) (g i) (b i)) at hPositive

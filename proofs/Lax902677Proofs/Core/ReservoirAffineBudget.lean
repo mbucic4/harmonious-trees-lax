@@ -527,7 +527,7 @@ theorem coreEarlierSite_support_card (providers used : Finset V) (g : V) (tag : 
     rw [← G.card_incidenceFinset_eq_degree]
     apply Finset.card_le_card_of_injOn Subtype.val
     · intro e he
-      exact SimpleGraph.mem_incidenceFinset.mpr (G.edge_mem_incidenceSet_iff.mpr (Finset.mem_filter.mp he).2)
+      exact (G.mem_incidenceFinset v _).mpr (G.edge_mem_incidenceSet_iff.mpr (Finset.mem_filter.mp he).2)
     · exact Subtype.val_injective.injOn
   have hEdges : edges.card ≤ active.card * B := calc
     _ ≤ ∑ v ∈ active, (incident v).card := Finset.card_biUnion_le
@@ -655,8 +655,7 @@ theorem graphEarlierSupport_le {M : ℕ} (layout : RequestLayout core seed M) [N
       Finset.card_le_card_of_injOn Subtype.val (fun k hk => Finset.mem_filter.mpr ⟨k.property, (Finset.mem_filter.mp hk).2⟩)
         Subtype.val_injective.injOn
     apply hInject.trans
-    convert hBudget using 1
-    congr 2 <;> exact Subsingleton.elim _ _
+    convert hBudget using 1 <;> congr 2 <;> exact Subsingleton.elim _ _
   have hE : E.card ≤ 8 := by
     have hd := extraEarlier_support Q (fun v : ex => core.fixed.label v.val.val) T
       (fun v : ds => core.fixed.label (O.parent v.val)) (fun i : Fin walk.length => walk[i.val]) digit b
@@ -761,8 +760,7 @@ theorem choose_prepared_reservoir_values {M : ℕ} (layout : RequestLayout core 
   have hEstimate := Nat.mul_le_mul (Nat.mul_le_mul_left 2 hSupport) hSites
   rw [← Nat.mul_assoc] at hEstimate
   apply Nat.lt_succ_of_le
-  convert hEstimate.trans hSize using 1
-  congr 4 <;> exact Subsingleton.elim _ _
+  convert hEstimate.trans hSize using 1 <;> congr 4 <;> exact Subsingleton.elim _ _
 
 end Lax902677Proofs.Compact.ReservoirCoreSetup.RequestSeed
 

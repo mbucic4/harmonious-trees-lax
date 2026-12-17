@@ -5,7 +5,7 @@ import Mathlib.Analysis.MeanInequalities
 
 section
 
-/-! Weighted tripartite hypergraphs for the compact manuscript's greedy matching proof. -/
+/-! Weighted tripartite hypergraphs for the manuscript's greedy matching proof. -/
 
 open Finset
 open scoped BigOperators
@@ -508,7 +508,7 @@ end
 
 section
 
-/-! One step of the weighted greedy potential bound in the compact manuscript. -/
+/-! One step of the weighted greedy potential bound in the manuscript. -/
 
 open Finset
 open scoped BigOperators
@@ -878,7 +878,7 @@ theorem State.greedy_to_cutoff (initial : State V) {n s cutoff : ℕ}
       exact ⟨insert e M, hMatch, by omega⟩
   exact finish s hCS le_rfl initial hParts hCodegree (by simp [budget, D])
 
-/-- The normalised initial error condition in the compact manuscript. -/
+/-- The normalised initial error condition in the manuscript. -/
 theorem State.greedy_to_cutoff_normalized (A : State V) {n s cutoff : ℕ}
     (hCut : 0 < cutoff) (hCS : cutoff ≤ s) (hSN : s ≤ n)
     (hParts : ∀ i, (A.parts i).card = s) {r : ℝ} (hr : 1 ≤ r)
@@ -891,8 +891,10 @@ theorem State.greedy_to_cutoff_normalized (A : State V) {n s cutoff : ℕ}
   have hPosC : 0 < (cutoff : ℝ) := by exact_mod_cast hCut
   apply A.greedy_to_cutoff hCut hCS hSN hParts hr hCodegree
   have hMul := mul_le_mul_of_nonneg_left hInit (show 0 ≤ (cutoff : ℝ)^13/(n : ℝ)^2 by positivity)
-  convert hMul using 1 <;>
-    (try unfold targetDegree) <;> field_simp [hPosS.ne', hPosN.ne', hPosC.ne']
+  refine le_trans (le_of_eq ?_) (hMul.trans (le_of_eq ?_))
+  · unfold targetDegree
+    field_simp [hPosS.ne', hPosN.ne', hPosC.ne'] <;> ring
+  · ring
 
 end
 

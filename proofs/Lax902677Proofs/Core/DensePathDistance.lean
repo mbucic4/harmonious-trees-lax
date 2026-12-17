@@ -333,7 +333,8 @@ theorem set_difference_count_to_symmDiff (sample actual : Finset A) {m : ℕ} {B
   have hA : (((sample \ actual).card : ℝ)+(sample ∩ actual).card) = sample.card := by exact_mod_cast h₁
   have hB : (((actual \ sample).card : ℝ)+(sample ∩ actual).card) = m := by rw [← hSize]; exact_mod_cast h₂
   have hCard : (sample ∆ actual).card = (sample \ actual).card+(actual \ sample).card := by
-    rw [symmDiff_def,card_union_of_disjoint]
+    rw [symmDiff_def]
+    apply Finset.card_union_of_disjoint
     exact disjoint_left.mpr (fun x ha hb => (mem_sdiff.mp ha).2 (mem_sdiff.mp hb).1)
   rw [hCard,Nat.cast_add]
   linarith [(abs_le.mp hSample).2]
@@ -347,7 +348,8 @@ theorem sampled_sites_consumed_to_symmDiff (sample actual : Finset A) {m : ℕ} 
   have hA : (((sample \ actual).card : ℝ)+(sample ∩ actual).card) = sample.card := by exact_mod_cast h₁
   have hB : (((actual \ sample).card : ℝ)+(sample ∩ actual).card) = m := by rw [← hSize]; exact_mod_cast h₂
   have hCard : (sample ∆ actual).card = (sample \ actual).card+(actual \ sample).card := by
-    rw [symmDiff_def,card_union_of_disjoint]
+    rw [symmDiff_def]
+    apply Finset.card_union_of_disjoint
     exact disjoint_left.mpr (fun x ha hb => (mem_sdiff.mp ha).2 (mem_sdiff.mp hb).1)
   rw [hCard,Nat.cast_add]
   linarith [(abs_le.mp hSample).1]

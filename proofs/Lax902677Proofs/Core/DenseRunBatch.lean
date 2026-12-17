@@ -1,3 +1,4 @@
+import Lax902677Proofs.NeighborCount
 import Lax902677Proofs.Core.DenseBefore
 import Lax902677Proofs.Core.DenseCorePaths
 import Lax902677Proofs.Core.DenseLaneRepair
@@ -159,7 +160,7 @@ theorem choose_held_pair (hT : T.IsTree) [Nontrivial V] (root : skeletonVertices
       _ = _ := by rw [sum_add_distrib,T.sum_degrees_eq_twice_card_edges,← sum_filter]; simp [leaves]
   have hLeaf (v) (hv : v ∈ leaves) : ∃ a ∈ skeletonVertices T, IsLeafAt T v a := by
     apply outside_skeleton_leaf_at_skeleton hT.connected root.property
-    rw [skeletonVertices,Set.mem_setOf_eq,not_not,← Set.ncard_le_one_iff_subsingleton,T.ncard_neighborSet]
+    rw [skeletonVertices,Set.mem_setOf_eq,not_not,← Set.ncard_le_one_iff_subsingleton,neighbor_count T]
     exact (mem_filter.mp hv).2.le
   obtain ⟨v,hv,w,hw,he⟩ := one_lt_card.mp (show 1 < leaves.card by omega)
   obtain ⟨a,ha,hv'⟩ := hLeaf _ hv

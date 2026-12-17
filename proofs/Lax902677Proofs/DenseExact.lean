@@ -148,8 +148,7 @@ def secondLaw (p : ℝ) (hp : 0 ≤ p) (hp' : p ≤ 1 / 4) : FiniteLaw (Fin 5) w
     · split <;> linarith
   total := by
     rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_three]
-    norm_num [secondWeight]
-    ring
+    simp +decide [secondWeight] <;> ring
 
 theorem first_marginal (p : ℝ) (hp : 0 ≤ p) (hp' : p ≤ 1 / 4) (i : Fin 3) :
     (firstLaw p hp hp').probability (firstContains i) = p := by
@@ -163,7 +162,7 @@ theorem second_marginal (p : ℝ) (hp : 0 ≤ p) (hp' : p ≤ 1 / 4) (i : Fin 3)
     (secondLaw p hp hp').probability (secondContains i) = p := by
   classical
   rw [FiniteLaw.probability, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_three]
-  fin_cases i <;> norm_num [secondLaw, secondWeight, secondContains]
+  fin_cases i <;> simp +decide [secondLaw, secondWeight, secondContains] <;> ring
 
 theorem FiniteLaw.probability_not {Ω : Type*} [Fintype Ω] (μ : FiniteLaw Ω) (E : Ω → Prop) :
     μ.probability (fun x => ¬ E x) = 1 - μ.probability E := by
@@ -354,7 +353,7 @@ theorem FiniteLaw.product_centered_tail {α : Type*} [Fintype α] [DecidableEq �
         change (∏ i, (μ i).weight (ω i)) * Real.exp (t * ∑ i, f i (ω i)) = _
         rw [mul_sum, Real.exp_sum, ← prod_mul_distrib]
       _ ≤ ∏ _i : α, Real.exp (t ^ 2) := by
-        refine prod_le_prod₀ (fun i _ => sum_nonneg (fun x _ => mul_nonneg
+        refine prod_le_prod (fun i _ => sum_nonneg (fun x _ => mul_nonneg
           ((μ i).nonnegative x) (Real.exp_nonneg _))) (fun i _ => ?_)
         exact weighted_centered_exp (μ i) (f i) (hMean i) (hSize i) ht ht'
       _ = _ := by rw [← Real.exp_sum, sum_const, card_univ, nsmul_eq_mul]

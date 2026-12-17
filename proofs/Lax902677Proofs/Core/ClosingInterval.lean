@@ -4,7 +4,7 @@ import Lax902677Proofs.IntegerRayRouting
 
 section
 
-/-! The bounded overshoot in the compact manuscript's interval construction. -/
+/-! The bounded overshoot in the manuscript's interval construction. -/
 
 namespace Lax902677Proofs.Compact
 

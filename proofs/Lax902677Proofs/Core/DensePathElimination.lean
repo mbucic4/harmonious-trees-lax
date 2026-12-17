@@ -44,6 +44,7 @@ private theorem exceptional_forms_compatible (γ e : ZMod n)
     have h1 := congrFun hCoeff (1 : Fin 2)
     simp [exceptionalCoeff] at h1
   all_goals norm_num [exceptionalPart,blockPartShifts] at hz
+  all_goals try simp only [if_neg (show (1 : Fin 3) ≠ 2 by decide), Finset.mem_singleton] at hz
   all_goals intro hEq
   case «1».«2» =>
     change 0-e=δ at hEq
@@ -60,36 +61,36 @@ private theorem exceptional_forms_compatible (γ e : ZMod n)
     · exact hp (hE.trans h)
     · exact hm (hE.trans h)
   case «3».«5» =>
-    subst δ
+    rw [hz] at hEq
     change γ-(γ+e)=0 at hEq
     exact he (by linear_combination -hEq)
   case «3».«7» =>
-    subst δ
+    rw [hz] at hEq
     change γ-(γ+2 • e)=0 at hEq
     exact hDouble (by linear_combination -hEq)
   case «4».«6» =>
-    subst δ
+    rw [hz] at hEq
     change -γ-(2-γ-e)=0 at hEq
     exact hp (by linear_combination hEq)
   case «5».«3» =>
-    subst δ
+    rw [hz] at hEq
     change γ+e-γ=0 at hEq
     exact he (by linear_combination hEq)
   case «5».«7» =>
-    subst δ
+    rw [hz] at hEq
     change γ+e-(γ+2 • e)=0 at hEq
     rw [two_nsmul] at hEq
     exact he (by linear_combination -hEq)
   case «6».«4» =>
-    subst δ
+    rw [hz] at hEq
     change 2-γ-e-(-γ)=0 at hEq
     exact hp (by linear_combination -hEq)
   case «7».«3» =>
-    subst δ
+    rw [hz] at hEq
     change γ+2 • e-γ=0 at hEq
     exact hDouble (by linear_combination hEq)
   case «7».«5» =>
-    subst δ
+    rw [hz] at hEq
     change γ+2 • e-(γ+e)=0 at hEq
     rw [two_nsmul] at hEq
     exact he (by linear_combination hEq)

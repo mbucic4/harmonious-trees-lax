@@ -1,3 +1,4 @@
+import Lax902677Proofs.NeighborCount
 import Lax902677Proofs.Core.MissingVertex
 import Lax902677Proofs.Core.PaletteBudgets
 import Lax902677Proofs.Main
@@ -305,7 +306,7 @@ theorem skeleton_eq_nonleaves {n : ℕ} (T : SimpleGraph (Fin n)) [DecidableRel 
   ext x
   change ¬ (T.neighborSet x).Subsingleton ↔ x ∈ ActiveMass.nonleaves T
   rw [ActiveMass.mem_nonleaves_iff_degree_ge_two T hT hn, ← Set.ncard_le_one_iff_subsingleton,
-    T.ncard_neighborSet]
+    neighbor_count T]
   omega
 
 theorem exists_first_palette_parents {n : ℕ} (T : SimpleGraph (Fin n)) [DecidableRel T.Adj]

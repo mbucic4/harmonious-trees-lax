@@ -141,7 +141,7 @@ end
 section
 
 /-! Use the same heavy-parent threshold in the ordinary and reservoir
-branches of the compact manuscript. -/
+branches of the manuscript. -/
 
 namespace Lax902677Proofs.Compact.HubProfile
 

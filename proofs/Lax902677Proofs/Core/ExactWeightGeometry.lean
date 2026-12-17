@@ -1,7 +1,7 @@
 import Lax902677Proofs.Core.DenseEnergy
 import Lax902677Proofs.HallPaigeNearPerfect
 
-/-! Degree updates for the weight adjustment in the compact manuscript's appendix. -/
+/-! Degree updates for the weight adjustment in the manuscript's appendix. -/
 
 open Finset
 open scoped BigOperators

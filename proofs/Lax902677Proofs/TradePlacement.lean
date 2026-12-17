@@ -89,7 +89,6 @@ theorem decomposeClosedWalk (source target : E → V) (walk : List E) (start : V
     omega
   have hOuterShort : outer.length < walk.length := by
     simp [hWhole, inner, outer]
-    omega
   obtain ⟨innerCycles, hInnerPerm, hInnerCycles⟩ := decomposeClosedWalk source target inner entry hInner
   obtain ⟨outerCycles, hOuterPerm, hOuterCycles⟩ := decomposeClosedWalk source target outer start hOuter
   refine ⟨innerCycles ++ outerCycles, ?_, ?_⟩

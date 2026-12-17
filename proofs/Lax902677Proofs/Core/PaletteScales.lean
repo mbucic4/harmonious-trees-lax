@@ -6,7 +6,7 @@ import Mathlib.NumberTheory.Harmonic.Bounds
 
 section
 
-/-! The quantitative bounded-prefix reduction for the compact manuscript. -/
+/-! The quantitative bounded-prefix reduction for the manuscript. -/
 
 namespace Lax902677Proofs.Compact
 
@@ -135,7 +135,7 @@ end
 
 section
 
-/-! The compact manuscript's actual radix and asymptotic palette scales. -/
+/-! The manuscript's actual radix and asymptotic palette scales. -/
 
 namespace Lax902677Proofs.Compact
 

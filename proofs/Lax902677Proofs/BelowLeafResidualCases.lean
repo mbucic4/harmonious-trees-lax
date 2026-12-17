@@ -202,7 +202,10 @@ theorem secondZeroBelow_dist {g p : V} (hG : G.IsTree) (hLeaf : IsLeafAt G g p)
         rw [SimpleGraph.dist_eq_one_iff_adj.mpr hAdj] at hTri
         change core.dist v pr ≤ 1 + core.dist q pr at hTri
         omega
-  · exact secondZeroBelowHom.dist_le (hTree.connected w pr)
+  · obtain ⟨walk, hw⟩ := (hTree.connected w pr).exists_walk_length_eq_dist
+    have h := SimpleGraph.dist_le (walk.map secondZeroBelowHom)
+    rw [SimpleGraph.Walk.length_map, hw] at h
+    exact h
 
 def secondZeroCoreOrientation {g p : V} (hG : G.IsTree) (hLeaf : IsLeafAt G g p)
     (O : RootedOrientation (belowLeaf G g) (belowLeafRoot hLeaf)) :

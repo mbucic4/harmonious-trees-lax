@@ -341,10 +341,19 @@ theorem trace_energy_bound (value : Sum G G → ℝ) (path : List (Edge I G)) {s
     (hTrace : Traces Edge.source Edge.target path start finish) {L : ℕ} (hLength : path.length ≤ L) :
     (value start - value finish) ^ 2 ≤ (L : ℝ) * pathEnergy value path := by
   rw [← trace_telescope value path hTrace]
-  have h := (↑(path.map (edgeDifference value)) : Multiset ℝ).sq_sum_le_card_mul_sum_sq
+  -- Index the list by position so that repeated edges are counted separately.
+  have h : ∀ xs : List ℝ, xs.sum ^ 2 ≤ (xs.length : ℝ) * (xs.map (· ^ 2)).sum := by
+    intro xs
+    have hcs := sq_sum_le_card_mul_sum_sq (s := Finset.univ) (f := xs.get)
+    rw [← Fin.sum_ofFn, List.ofFn_get, Finset.card_univ, Fintype.card_fin,
+      ← Fin.sum_ofFn] at hcs
+    have hm := List.map_ofFn (f := xs.get) (g := fun z : ℝ => z ^ 2)
+    rw [List.ofFn_get] at hm
+    rw [hm]
+    exact hcs
   have h' : (path.map (edgeDifference value)).sum ^ 2 ≤ (path.length : ℝ) * pathEnergy value path := by
-    simpa only [Multiset.sum_coe, Multiset.map_coe, Multiset.coe_card, List.length_map, List.map_map,
-      Function.comp_def, pathEnergy] using h
+    simpa only [List.length_map, List.map_map, Function.comp_def, pathEnergy] using
+      h (path.map (edgeDifference value))
   exact h'.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast hLength) (pathEnergy_nonneg _ _))
 
 section ShiftEnergy

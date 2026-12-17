@@ -1,3 +1,4 @@
+import Lax902677Proofs.NeighborCount
 import Lax902677Proofs.BoundedSkeletonGraph
 import Lax902677Proofs.Core.ForestCut
 import Lax902677Proofs.TreeCounts
@@ -281,13 +282,13 @@ theorem core_degree_eq_of_not_leaf_parent (hT : T.IsTree) (v : skeletonVertices 
   let e : (T.induce (skeletonVertices T)).neighborSet v ≃ T.neighborSet v.val :=
     ⟨fun w => ⟨w.val.val,w.property⟩,fun w => ⟨⟨w.val,hInside w.property⟩,w.property⟩,
       fun _ => rfl,fun _ => rfl⟩
-  rw [← SimpleGraph.ncard_neighborSet,← SimpleGraph.ncard_neighborSet]
+  rw [← neighbor_count,← neighbor_count]
   exact Nat.card_congr e
 
 private theorem skeleton_degree_ge_two (v : skeletonVertices T) : 2 ≤ T.degree v.val := by
   by_contra! h
   apply v.property
-  rw [← Set.ncard_le_one_iff_subsingleton,T.ncard_neighborSet]
+  rw [← Set.ncard_le_one_iff_subsingleton,neighbor_count T]
   omega
 
 theorem pack_dense_core_paths (hT : T.IsTree) (root : skeletonVertices T) (k : ℕ)

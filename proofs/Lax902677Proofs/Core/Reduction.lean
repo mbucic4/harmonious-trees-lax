@@ -3,7 +3,7 @@ import Lax902677Proofs.Core.HubProfile
 import Lax902677Proofs.Core.PaletteScales
 import Lax902677Proofs.FiniteStatement
 
-/-! From the compact manuscript's two reductions to the main theorem. -/
+/-! From the manuscript's two reductions to the main theorem. -/
 
 namespace Lax902677Proofs.Compact
 

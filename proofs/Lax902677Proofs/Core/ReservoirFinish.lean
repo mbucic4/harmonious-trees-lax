@@ -113,7 +113,7 @@ private theorem count_old_labels [Finite V] (oldSites : Set V)
     _ = Nat.card (Set.range old) := Nat.card_congr (Equiv.ofInjective old hinj)
     _ = _ := by rw [hRange]; exact Nat.card_eq_fintype_card.trans (Fintype.card_coe X)
 
-/-- The compact manuscript's rotation lemma, directly on the graph and with
+/-- The manuscript's rotation lemma, directly on the graph and with
 the exact original quota bound. The final zero shift leaves fill unused residues. -/
 theorem rainbow_of_quota_rotations [Finite V] {n : ℕ} [NeZero n]
     (hCard : Nat.card V = n) (zeroLeaves : Set V) (hub : (zeroLeavesᶜ : Set V))

@@ -6,7 +6,7 @@ import Mathlib.Data.Int.Interval
 
 section
 
-/-! The eleven-edge neutral bridge in the compact manuscript. -/
+/-! The eleven-edge neutral bridge in the manuscript. -/
 
 namespace Lax902677Proofs.Compact
 

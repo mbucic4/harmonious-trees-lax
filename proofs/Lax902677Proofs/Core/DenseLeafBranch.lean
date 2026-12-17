@@ -1,3 +1,4 @@
+import Lax902677Proofs.NeighborCount
 import Lax902677Proofs.Core.DenseCorePaths
 import Lax902677Proofs.Core.DensePathBounds
 import Lax902677Proofs.Core.DensePathCounts
@@ -38,7 +39,7 @@ theorem choose_common_leaf_marks (held : skeletonVertices T) (m : ℕ) (hm : 1 <
   have hCore : r ∈ skeletonVertices T := by
     intro h
     have hSmall := Set.ncard_le_one_iff_subsingleton.mpr h
-    rw [T.ncard_neighborSet] at hSmall
+    rw [neighbor_count T] at hSmall
     change 2*m ≤ available.card at hr
     omega
   have hEnough : m ≤ (available.erase held).card := by
@@ -322,7 +323,7 @@ theorem choose_leaf_frame (hTree : T.IsTree) (r v : skeletonVertices T)
       exact mem_union_right _ (mem_insert_of_mem (mem_sdiff.mpr ⟨hx,h⟩))
     · by_contra! h
       apply v.property
-      rw [← Set.ncard_le_one_iff_subsingleton,T.ncard_neighborSet]
+      rw [← Set.ncard_le_one_iff_subsingleton,neighbor_count T]
       omega
     · rw [← T.card_neighborFinset_eq_degree]
       exact card_le_card (fun x hx => (T.mem_neighborFinset _ _).mpr (hHeld x hx).1.symm)

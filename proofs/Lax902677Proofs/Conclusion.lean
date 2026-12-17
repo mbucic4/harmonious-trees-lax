@@ -6,7 +6,7 @@ import Lax902677Proofs.TreeCounts
 
 The dense construction splits according to the number of distinct leaf parents.
 The other cases and the reduction to the harmonious modulus are in the imports
-of Lax902677Proofs.Compact.DenseLastCase. The main theorem spells out the conclusion
+of Lax902677Proofs.Core.DenseLastCase. The main theorem spells out the conclusion
 using only finite trees, surjectivity and equality of sums on unordered edges.
 The final corollary counts the occurrences of each label and each edge sum.
 -/

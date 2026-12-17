@@ -201,6 +201,7 @@ import Lax902677Proofs.HallPaigeNearPerfect
 import Lax902677Proofs.IntegerRayRouting
 import Lax902677Proofs.LeafMatching
 import Lax902677Proofs.Main
+import Lax902677Proofs.NeighborCount
 import Lax902677Proofs.MissingColour
 import Lax902677Proofs.OppositeCounting
 import Lax902677Proofs.ParentSchedule

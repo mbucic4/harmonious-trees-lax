@@ -195,7 +195,7 @@ private theorem outside_spine_adjacent_to_spine (hG : G.Connected) {a b u v : V}
     rintro rfl
     exact hv p.start_mem_support
   have hvSupport : v ∈ q.support := hvSnd ▸ List.mem_of_mem_tail (q.snd_mem_tail_support hqNonempty)
-  exact hq.isTrail.notMem_support_of_subsingleton_neighborSet hadj.ne' hva (hleaf v hv) hvSupport
+  exact hq.isTrail.not_mem_support_of_subsingleton_neighborSet hadj.ne' hva (hleaf v hv) hvSupport
 
 theorem caterpillar_order_of_hub_path [Fintype V] {g b : V}
     (hG : G.IsTree) (p : G.Walk g b) (hp : p.IsPath)
@@ -514,7 +514,12 @@ theorem caterpillar_path_after_delete (p : G.Walk g b) (hp : p.IsPath)
   have hRetain (w : V) (hw : w ∈ p.support) : w ∈ ({v | v ≠ leaf} : Set V) :=
     fun he => hl (he ▸ hw)
   let lifted := p.induce {w | w ≠ leaf} hRetain
-  refine ⟨_, _, lifted, SimpleGraph.Walk.isPath_induce.mpr hp, ?_⟩
+  have liftedPath : lifted.IsPath := by
+    apply lifted.isPath_def.mpr
+    apply List.Nodup.of_map Subtype.val
+    rw [SimpleGraph.Walk.support_induce, List.attachWith_map_subtype_val]
+    exact hp.support_nodup
+  refine ⟨_, _, lifted, liftedPath, ?_⟩
   intro w hw a ha c hc
   have hOutside : w.val ∉ p.support := by
     intro hIn

@@ -321,9 +321,9 @@ def sites (parent : V → V) (root : V) (fixed : Finset V) : Finset V :=
 
 noncomputable def claim (R : RankedPartial root child hubs fixed ∅) (hRoot : root ∈ fixed)
     (v : sites parent root fixed) : RepairClaim (fixedRows R hRoot parent) := by
-  obtain ⟨hV,hn,hP,_⟩ := Finset.mem_filter.mp v.property
-  exact RepairClaim.single _ v.val ((fixedRows_temporary R hRoot v.val).mpr ⟨hV,hn⟩)
-    ((fixedRows_used R hRoot parent _).mpr hP)
+  have hv := Finset.mem_filter.mp v.property
+  exact RepairClaim.single _ v.val ((fixedRows_temporary R hRoot v.val).mpr ⟨hv.1,hv.2.1⟩)
+    ((fixedRows_used R hRoot parent _).mpr hv.2.2.1)
 
 theorem claim_output (R : RankedPartial root child hubs fixed ∅)
     (hRoot : root ∈ fixed) (O : RootedOrientation G root)

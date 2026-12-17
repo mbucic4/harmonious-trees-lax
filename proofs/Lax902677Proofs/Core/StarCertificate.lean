@@ -567,9 +567,8 @@ theorem expected_star_quota_errors (μ : FiniteLaw Ω) (active : Finset J) (bloc
     refine add_le_add ?_ le_rfl
     simpa only [scale,hCount] using hVariance
   have hSquare : (∑ j ∈ active, scale j)^2 ≤ (D : ℝ)*active.card*capacity := by
-    have hCauchy := (active.val.map scale).sq_sum_le_card_mul_sum_sq
-    have hCS : (∑ j ∈ active, scale j)^2 ≤ (active.card : ℝ)*∑ j ∈ active, (scale j)^2 := by
-      simpa only [Finset.sum,Multiset.map_map,Function.comp_def,Multiset.card_map,Finset.card] using hCauchy
+    have hCS : (∑ j ∈ active, scale j)^2 ≤ (active.card : ℝ)*∑ j ∈ active, (scale j)^2 :=
+      sq_sum_le_card_mul_sum_sq
     have hSq (j : J) : (scale j)^2 = (D : ℝ)*(blocks j).card := Real.sq_sqrt (by positivity)
     simp_rw [hSq,← mul_sum] at hCS
     have hC : (∑ j ∈ active, ((blocks j).card : ℝ)) ≤ (capacity : ℝ) := by exact_mod_cast hCapacity
@@ -791,8 +790,8 @@ theorem star_certificate_failure (μ : FiniteLaw C) (A D : (ZMod n → C) → Fi
       (Real.sqrt ((↑(L*K : ℕ) : ℝ)*active.card*n)+active.card)/E :=
     (probability_ge_bound law err (fun x => sum_nonneg (fun _ _ => abs_nonneg _)) hE).trans
       (div_le_div_of_nonneg_right (by
-        convert hExpected using 1
-        congr 1
+        refine le_trans (le_of_eq ?_) hExpected
+        apply congrArg law.expect
         funext ω
         rw [hError]
         apply sum_congr rfl
