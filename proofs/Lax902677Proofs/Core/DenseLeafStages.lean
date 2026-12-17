@@ -231,7 +231,7 @@ theorem denseApprox_of_threshold (w : Fin s → ZMod n) {V C : Finset (ZMod n)}
   have hZ : A.error D ≤ 3*B^2*(r : ℝ)*(s : ℝ) := weightedState_error_le w hV hC hMultiplicity hFourV hFourC
   have hScale : A.error D/((s : ℝ)*D^2) ≤ 3*B^2*(r : ℝ)/D^2 := by
     have h := div_le_div_of_nonneg_right hZ (show 0 ≤ (s : ℝ)*D^2 by positivity)
-    convert h using 1
+    refine h.trans (le_of_eq ?_)
     field_simp [hS.ne', hD.ne']
   have hInit : ((s : ℝ)/(cutoff : ℝ))^13 * (A.error D/((s : ℝ)*D^2) + 100*r/D) ≤ 1/2 :=
     (mul_le_mul_of_nonneg_left (add_le_add hScale le_rfl) (by positivity)).trans hThreshold
