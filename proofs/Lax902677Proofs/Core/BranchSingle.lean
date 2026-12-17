@@ -408,7 +408,7 @@ theorem finish (hHub : ∀ j, p.hubs i j ∈ skeletonVertices (G i)) :
   let hub : (excludedᶜ : Set (Fin (n i))) := ⟨root,not_not.mpr hRoot⟩
   have hRanges : (excludedᶜ : Set (Fin (n i))) = R.rows.retained := compl_compl R.usedSet
   let iso : (G i).induce excludedᶜ ≃g (G i).induce R.rows.retained :=
-    ⟨Set.equivOfEq hRanges, Iff.rfl⟩
+    ⟨Equiv.setCongr hRanges, Iff.rfl⟩
   let old : (excludedᶜ : Set (Fin (n i))) → ℤ := fun v => R.rows.value v.val
   have hOldEq : old = (fun v : R.rows.retained => R.rows.value v.val) ∘ iso := rfl
   obtain ⟨hInj,hTree,hMem,hBal⟩ := R.rows.to_induced_integer_labelling hT O
