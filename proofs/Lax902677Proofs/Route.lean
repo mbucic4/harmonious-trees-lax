@@ -12,18 +12,17 @@ open scoped Topology Classical
 
 universe u
 
+private theorem same_filter {α : Type} (s : Finset α) (p : α → Prop)
+    (d e : DecidablePred p) :
+    @Finset.filter α p d s = @Finset.filter α p e s := by
+  rw [Subsingleton.elim d e]
+
 private theorem parent_count {n : ℕ} (T : SimpleGraph (Fin n)) [DecidableRel T.Adj]
     [ft : Fintype (core T)] :
     Lax902677.Skeleton.parents T = (@CompactDense.denseLeafParents (Fin n) _ T ft).card := by
+  unfold Lax902677.Skeleton.parents CompactDense.denseLeafParents
   apply congrArg Finset.card
-  ext v
-  constructor
-  · intro hv
-    obtain ⟨w, hw⟩ := (Finset.mem_filter.mp hv).2
-    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, w, hw⟩
-  · intro hv
-    obtain ⟨w, hw⟩ := (Finset.mem_filter.mp hv).2
-    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, w, hw⟩
+  exact same_filter _ _ _ _
 
 /--
 ---
