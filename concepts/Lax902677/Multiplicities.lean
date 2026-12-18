@@ -11,6 +11,10 @@ and every other residue occurs once. Each residue also occurs exactly
 once as the sum of the labels of an edge.
 
 The edge sum is well defined on unordered pairs by commutativity.
+
+# The extra vertex
+
+A tree with $m$ edges has $m+1$ vertices. Put one vertex in each of the $m$ label classes. Exactly one vertex remains, so exactly one class gets a second member. Distinct sums on $m$ edges already account for every residue.
 -/
 
 namespace Lax902677.Multiplicities

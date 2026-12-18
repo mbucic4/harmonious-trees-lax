@@ -17,12 +17,32 @@ multiplicities explicit. There are $m+1$ vertices, so one label occurs twice
 and each other label occurs once. The $m$ edges have distinct sums in a
 group of order $m$, so each sum occurs exactly once.
 
-Lax records statements as axioms in the concept package. The two
-[annotated proof theorems](proofs/Lax902677Proofs/Results.lean) give
-proofs with no concept assumptions. The counting proof uses the proved
-main theorem directly. The underlying development in
-[Conclusion](proofs/Lax902677Proofs/Conclusion.lean) does not import the
-concept package.
+## Reading the proof network
+
+There are two ways to check the main theorem and its counting corollary.
+The [direct proofs](proofs/Lax902677Proofs/Results.lean) use only the
+standard Lean axioms. The [proof by cases](proofs/Lax902677Proofs/Route.lean)
+exposes thirteen intermediate results. Lax checks each dependency and
+each proof of a premise. The intermediate statements are separate Lax
+claims, so the arrows can be followed all the way back to proofs with
+no further premises.
+
+Start at the [case split](concepts/Lax902677/Harmonious.lean).
+Write $q(v)$ for the number of leaves adjacent to $v$ and $n$ for the
+number of vertices. The first branch gives a constant $K$. The second
+works for every $K$, so the two branches use the same value.
+
+| Case | What is removed | How to restore it |
+| --- | --- | --- |
+| $q(v)+K+3\le n$ everywhere | [One leaf](concepts/Lax902677/SingleLeaf.lean) | Subtract the parent's label from the missing sum. |
+| $q(v)+K+3> n$ somewhere | [All leaf neighbours of that vertex](concepts/Lax902677/ManyLeaves.lean) | Use every missing sum as a label at the root of label zero. |
+
+For the first branch, follow [Rainbow](concepts/Lax902677/Rainbow.lean)
+back to [Concentration](concepts/Lax902677/Concentration.lean) and
+[Hubs](concepts/Lax902677/Hubs.lean). For the second, follow
+[Modular](concepts/Lax902677/Modular.lean) to
+[Integer](concepts/Lax902677/Integer.lean). The two restoration statements
+include worked examples modulo 4 and modulo 5.
 
 ## How the proof works
 

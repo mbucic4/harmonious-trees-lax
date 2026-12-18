@@ -11,6 +11,8 @@ universe u
 conclusion: Lax902677.Harmonious.sufficiently_large_trees_are_harmonious
 assumptions:
 ---
+This direct proof uses only the standard Lean axioms. For the intermediate claims, follow the proof by cases in the proof network.
+
 Away from stars, delete a leaf. The remaining tree admits a bijection
 to the residues modulo the original number of edges, with distinct edge
 sums. Exactly one sum is missing. Subtracting the label of the parent
@@ -34,6 +36,8 @@ theorem harmonious :
 conclusion: Lax902677.Multiplicities.harmonious_trees_exact_counts
 assumptions:
 ---
+This direct proof checks the full argument independently of the concept statements.
+
 A tree with $m$ edges has $m+1$ vertices. The $m$ nonempty fibres of
 the vertex labelling therefore have exactly one extra element between
 them. The edge-sum map is injective between two sets of size $m$ and
